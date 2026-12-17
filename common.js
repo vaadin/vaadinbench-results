@@ -233,8 +233,20 @@ const DEFAULT_BENCHMARK = "release-20261021";
 const benchmark = new URLSearchParams(location.search).get("benchmark")
     || DEFAULT_BENCHMARK;
 
-function dataUrl(path) {
-    return `data/${encodeURIComponent(benchmark)}/${path}`;
+function dataUrl(path, slug = benchmark) {
+    return `data/${encodeURIComponent(slug)}/${path}`;
+}
+
+async function loadBenchmark() {
+    const index = await fetchJson(dataUrl("index.json"));
+    const included = await Promise.all((index.includes ?? []).map(async (slug) => {
+        const source = await fetchJson(dataUrl("index.json", slug));
+        return (source.runs ?? []).map((run) => ({
+            ...run,
+            trials: (run.trials ?? []).map((trial) => ({ ...trial, sourceBenchmark: slug })),
+        }));
+    }));
+    return { ...index, runs: [...(index.runs ?? []), ...included.flat()] };
 }
 
 // Every internal link has to carry the benchmark, or one click lands back in the
@@ -344,9 +356,9 @@ function shortSuite(name) {
 // each run unique; the prefix is the thing being compared -- which skills and
 // tools the agent was given. The leaderboard groups by that prefix, so two runs
 // of one configuration on different days land in the same row. Suite prefixes
-// identify a batch of jobs, not the configuration supplied to Codex.
+// identify a batch of jobs, not the configuration supplied to the agent.
 function configOf(job) {
-    const agentConfig = String(job ?? "").match(/(?:^|-)(vaadin-skills-mcp|vaadin-mcp|vaadin-skills|vanilla)-(?:codex|claude-code)(?:-\d{8}-\d{6})?$/);
+    const agentConfig = String(job ?? "").match(/(?:^|-)(vaadin-skills-mcp|vaadin-mcp|vaadin-skills|vanilla)-(?:codex|claude-code|opencode)(?:-\d{8}-\d{6})?$/);
     if (agentConfig) return agentConfig[1];
     return String(job ?? "").replace(/-\d{8}-\d{6}$/, "") || "unknown";
 }
@@ -428,8 +440,9 @@ function outcomeIcons(trial) {
 // The job rides along so the trial page can check that the file it loaded is
 // the run that was clicked. Ids used to omit the job, which let three trials
 // share one, and the page had no way to notice it was showing another run.
-function trialUrl(id, job) {
-    return pageUrl("trial.html", job ? { id, job } : { id });
+function trialUrl(id, job, sourceBenchmark) {
+    return pageUrl("trial.html", { id, ...(job ? { job } : {}),
+        ...(sourceBenchmark ? { source: sourceBenchmark } : {}) });
 }
 
 function runUrl(model, config, effort = "") {

@@ -576,12 +576,23 @@ document.getElementById("content").addEventListener("click", (event) => {
     }
 });
 
-const id = new URLSearchParams(location.search).get("id");
+async function loadTrial(id, source) {
+    if (source) {
+        const index = await fetchJson(dataUrl("index.json"));
+        if (!(index.includes ?? []).includes(source)) {
+            throw new Error("Trial source is outside this benchmark");
+        }
+    }
+    return fetchJson(dataUrl(`trials/${encodeURIComponent(id)}.json`, source || benchmark));
+}
+
+const trialParams = new URLSearchParams(location.search);
+const id = trialParams.get("id");
 if (!id) {
     showContent(
         `<p class="${EMPTY}">No trial requested. <a class="${LINK}" href="${leaderboardUrl()}">Back to the results.</a></p>`);
 } else {
-    fetchJson(dataUrl(`trials/${encodeURIComponent(id)}.json`)).then((loaded) => {
+    loadTrial(id, trialParams.get("source")).then((loaded) => {
         trial = loaded;
         trace = buildTrace();
         render();

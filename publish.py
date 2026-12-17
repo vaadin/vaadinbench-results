@@ -825,7 +825,12 @@ def describe(benchmark_dir: Path) -> dict[str, Any] | None:
     if not isinstance(index, dict) or not index.get("runs"):
         return None
     named = read_json(benchmark_dir / "benchmark.json") or {}
-    runs = index["runs"]
+    runs = list(index["runs"])
+    for slug in index.get("includes", []):
+        source_index = read_json(benchmark_dir.parent / slug / "index.json")
+        if not isinstance(source_index, dict) or not source_index.get("runs"):
+            raise ValueError(f"{benchmark_dir.name} includes a missing benchmark: {slug}")
+        runs.extend(source_index["runs"])
     trials = [trial for run in runs for trial in run.get("trials", [])]
     rewarded = [t for t in trials if t.get("reward") is not None]
     return {
@@ -848,7 +853,7 @@ def configuration_of(job: str) -> str:
     """A job name without its timestamp — the same rule common.js applies."""
     agent_config = re.search(
         r"(?:^|-)(vaadin-skills-mcp|vaadin-mcp|vaadin-skills|vanilla)"
-        r"-(?:codex|claude-code)(?:-\d{8}-\d{6})?$", str(job))
+        r"-(?:codex|claude-code|opencode)(?:-\d{8}-\d{6})?$", str(job))
     if agent_config:
         return agent_config.group(1)
     return re.sub(r"-\d{8}-\d{6}$", "", str(job)) or "unknown"
@@ -940,9 +945,14 @@ def main() -> int:
         for path in paths:
             result = read_json(path)
             if (path.name != "result.json" or not isinstance(result, dict)
-                    or not result.get("finished_at") or result.get("exception_info")
+                    or not result.get("finished_at") or result.get("reward_valid") is False
                     or reward_of(result) is None):
-                parser.error(f"selected result is incomplete, ungraded or errored: {path}")
+                parser.error(f"selected result is incomplete or ungraded: {path}")
+            exception = result.get("exception_info")
+            # Harbor can still complete grading when the agent reaches its time limit.
+            if exception and (exception.get("exception_type") != "AgentTimeoutError"
+                              or result.get("reward_valid") is not True):
+                parser.error(f"selected result has an agent or infrastructure error: {path}")
         args.job_dirs = sorted({path.parent.parent for path in paths})
     elif not args.job_dirs:
         parser.error("give job directories, --selection, or --registry")
@@ -993,6 +1003,9 @@ def main() -> int:
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "runs": sorted(runs.values(), key=lambda run: run["job"]),
     }
+    if named.get("includes"):
+        index["includes"] = named["includes"]
+        index["description"] = named.get("description")
     index_path.write_text(json.dumps(index, ensure_ascii=False), encoding="utf-8")
     write_registry()
     print(f"\nwrote {args.benchmark}/{index_path.name} and "

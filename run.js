@@ -38,9 +38,9 @@ function renderTrials(rows) {
         // Laid out as the leaderboard is: 72px rows, the name in 16 Regular as the
         // link, and fixed columns (widths on the header), the task taking what
         // the others leave and the job id cut to it.
-        .map((trial) => `<tr class="cursor-pointer group h-18 hover:bg-gray-2" data-href="${trialUrl(trial.id, trial.job)}">
+        .map((trial) => `<tr class="cursor-pointer group h-18 hover:bg-gray-2" data-href="${trialUrl(trial.id, trial.job, trial.sourceBenchmark)}">
             <td class="${TD}"><a class="block font-normal leading-snug no-underline text-base text-gray-12 tracking-1 truncate group-hover:underline"
-                href="${trialUrl(trial.id, trial.job)}">${escapeHtml(shortTask(trial.task))}</a>
+                href="${trialUrl(trial.id, trial.job, trial.sourceBenchmark)}">${escapeHtml(shortTask(trial.task))}</a>
                 <span class="block mt-0.5 text-2xs text-gray-11 truncate"
                 title="${escapeHtml(trial.job)}">${escapeHtml(trial.job)}</span></td>
             <td class="${TD_NUM}">${trial.attempt}</td>
@@ -77,9 +77,8 @@ if (!wanted.model || !wanted.config) {
     showContent(
         `<p class="${EMPTY}">No configuration requested. <a class="${LINK}" href="${leaderboardUrl()}">Back to the leaderboard.</a></p>`);
 } else {
-    fetchJson(dataUrl("index.json")).then((index) => {
-        const runs = index.runs ?? [];
-        const rows = runs.flatMap((run) => run.trials ?? []).filter((trial) =>
+    loadBenchmark().then((index) => {
+        const rows = index.runs.flatMap((run) => run.trials ?? []).filter((trial) =>
             trial.model === wanted.model && configOf(trial.job) === wanted.config
             && (!wanted.effort || effortOf(trial) === wanted.effort));
 

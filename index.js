@@ -3,6 +3,7 @@
 
 let trials = [];
 let runs = [];
+let benchmarkDescription;
 const params = new URLSearchParams(location.search);
 const COLUMNS = [
     { key: "model", label: "Model", width: "w-60", dir: "asc",
@@ -502,6 +503,7 @@ function render() {
     const shapes = shapeMap(trials.map((trial) => configOf(trial.job)));
     showContent([
         syntheticBanner(runs.some((run) => run.synthetic)),
+        benchmarkDescription ? `<p class="${NOTE} mb-4">${escapeHtml(benchmarkDescription)}</p>` : "",
         renderTabs(),
         renderFilters(shapes),
         tabPanel(state.tab, state.tab === "chart"
@@ -614,8 +616,9 @@ document.getElementById("content").addEventListener("change", (event) => {
     render();
 });
 
-fetchJson(dataUrl("index.json")).then((index) => {
-    runs = index.runs ?? [];
+loadBenchmark().then((index) => {
+    benchmarkDescription = index.description;
+    runs = index.runs;
     trials = runs.flatMap((run) => run.trials ?? []);
     if (!trials.length) {
         showContent(`<p class="${EMPTY}">No results published yet.</p>`);
