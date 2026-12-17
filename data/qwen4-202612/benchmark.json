@@ -1,0 +1,53 @@
+{
+  "name": "Qwen 4, Codex and Claude Code — October Task Comparison",
+  "description": "Seven models on the same nine October Flow tasks. Qwen 4 (35B, NVFP4) ran in December on OpenCode 2.5.1 and Harbor 0.28.0 with vision enabled, default reasoning effort, 262,144-token context, 32,768-token output budget, and a 2× agent timeout. Qwen has 3 trials per task and configuration. The October Codex and Claude Code results have 5 per task, configuration, and model/effort setting.",
+  "release": {
+    "selection": "releases/2026-12-16/selection.json",
+    "selection_sha256": "42cecbe187ba3a64300cb40b5d6b737da692c595be922ccf4574772aa713f3d5",
+    "finished_at": "2026-12-16T06:27:20.256323+00:00",
+    "last_job": "october-tasks-vision-topup-qwen4-35b-ae3f4dbb-vaadin-mcp-opencode-20261216-054829",
+    "selected_trials": 108,
+    "attempts_per_task": 3,
+    "configurations": [
+      "vanilla",
+      "vaadin-skills",
+      "vaadin-mcp",
+      "vaadin-skills-mcp"
+    ],
+    "tasks": [
+      "vaadin/flow-employee-list-lenient",
+      "vaadin/flow-grid-filtering",
+      "vaadin/flow-new-project",
+      "vaadin/flow-new-view",
+      "vaadin/flow-orders-lenient",
+      "vaadin/flow-payroll-lenient",
+      "vaadin/flow-petclinic-vets-simple",
+      "vaadin/flow-polymer-to-lit",
+      "vaadin/flow-reports-lenient"
+    ],
+    "model": "openai-compatible/qwen4-35b",
+    "quantization": "NVFP4",
+    "agent_versions": {
+      "opencode": {
+        "2.5.1": 108
+      }
+    },
+    "harbor_version": "0.28.0",
+    "vision_enabled": true,
+    "reasoning_effort": "default",
+    "context_tokens": 262144,
+    "output_tokens": 32768,
+    "agent_timeout_multiplier": 2,
+    "excluded_attempts": 31,
+    "exclusions_by_error": {
+      "ApiRateLimitError": 1,
+      "CancelledError": 3,
+      "NetworkConnectionError": 4,
+      "NonZeroAgentExitCodeError": 23
+    },
+    "scored_agent_timeouts": 9
+  },
+  "includes": [
+    "release-20261021"
+  ]
+}

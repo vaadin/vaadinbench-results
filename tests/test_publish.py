@@ -31,17 +31,41 @@ class PublishSelectionTests(unittest.TestCase):
         (directory / 'result.json').write_text(json.dumps(result))
         return directory
 
-    def test_config_names_cover_both_agents_and_mcp(self):
+    def test_config_names_cover_agent_suffixes_and_mcp(self):
         cases = {
             'batch-vaadin-mcp-claude-code-20261021-120000': 'vaadin-mcp',
             'batch-vaadin-skills-codex-20261021-120000': 'vaadin-skills',
             'batch-vanilla-claude-code-20261021-120000': 'vanilla',
             'vaadin-skills-mcp-codex': 'vaadin-skills-mcp',
+            'batch-vaadin-skills-mcp-opencode-20261216-054829': 'vaadin-skills-mcp',
             'vanilla-20260821-121445': 'vanilla',
         }
         for job, expected in cases.items():
             with self.subTest(job=job):
                 self.assertEqual(publish.configuration_of(job), expected)
+
+    def test_registry_counts_trials_from_included_benchmarks(self):
+        source = self.root / 'october'
+        comparison = self.root / 'comparison'
+        source.mkdir()
+        comparison.mkdir()
+        for directory, model, job, reward in [
+            (source, 'openai/test-model', 'vanilla-codex', 1),
+            (comparison, 'openai-compatible/qwen4-35b', 'vaadin-mcp-opencode', 0),
+        ]:
+            index = {'runs': [{'job': job, 'trials': [
+                {'model': model, 'task': 'vaadin/flow-new-view', 'reward': reward},
+            ]}]}
+            if directory == comparison:
+                index['includes'] = [source.name]
+            (directory / 'index.json').write_text(json.dumps(index))
+
+        entry = publish.describe(comparison)
+        self.assertEqual(
+            {key: entry[key] for key in ('runs', 'trials', 'models', 'configs', 'tasks', 'solved', 'graded')},
+            {'runs': 2, 'trials': 2, 'models': 2, 'configs': 2, 'tasks': 1, 'solved': 1, 'graded': 2},
+        )
+        self.assertEqual(publish.describe(source)['trials'], 1)
 
     def test_filter_preserves_original_attempt_number(self):
         self.trial('attempt-a')
@@ -109,6 +133,31 @@ class PublishSelectionTests(unittest.TestCase):
             self.run_selection({'1': str(result)})
         self.assertEqual(caught.exception.code, 2)
         self.assertFalse((self.root / 'data').exists())
+
+    def test_selection_keeps_only_valid_scored_timeouts(self):
+        result = self.trial('attempt-a') / 'result.json'
+        value = json.loads(result.read_text())
+        cases = [
+            ('AgentTimeoutError', True, True),
+            ('AgentTimeoutError', False, False),
+            ('AgentTimeoutError', None, False),
+            ('NonZeroAgentExitCodeError', True, False),
+            (None, False, False),
+        ]
+        for error, reward_valid, accepted in cases:
+            with self.subTest(error=error, reward_valid=reward_valid):
+                value['exception_info'] = {'exception_type': error} if error else None
+                value['reward_valid'] = reward_valid
+                result.write_text(json.dumps(value))
+                if accepted:
+                    self.assertEqual(self.run_selection({'1': str(result)}), 0)
+                    index = json.loads((self.root / 'data/test/index.json').read_text())
+                    row = index['runs'][0]['trials'][0]
+                    self.assertEqual((row['reward'], row['error']), (0, error))
+                else:
+                    with self.assertRaises(SystemExit) as caught:
+                        self.run_selection({'1': str(result)})
+                    self.assertEqual(caught.exception.code, 2)
 
 
 if __name__ == '__main__':
