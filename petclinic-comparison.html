@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PetClinic: Vaadin Flow vs Angular vs React</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 32px 20px; background: #f4f7fa; color: #172b3a; font: 15px/1.5 Inter, system-ui, sans-serif; }
+    main { max-width: 1160px; margin: auto; }
+    a { color: #2164a9; }
+    h1 { font-size: clamp(29px, 5vw, 36px); line-height: 1.15; letter-spacing: -.035em; margin: 12px 0; }
+    h2 { font-size: 22px; margin: 0 0 18px; }
+    .eyebrow { font-size: 12px; letter-spacing: .13em; text-transform: uppercase; color: #537084; font-weight: 700; }
+    .intro { font-size: 18px; max-width: 960px; }
+    .panel { background: white; border: 1px solid #dfe7ee; border-radius: 16px; padding: clamp(14px, 3vw, 24px); margin: 20px 0; }
+    .note { font-size: 13px; color: #536c7d; line-height: 1.65; }
+    .callout { border-left: 4px solid #d79c39; background: #fff8e9; padding: 14px 18px; border-radius: 5px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+    caption { text-align: left; margin-bottom: 8px; }
+    th, td { padding: 14px 10px; border-bottom: 1px solid #e6edf2; text-align: right; white-space: nowrap; }
+    th:first-child { text-align: left; }
+    .detail { display: block; color: #536c7d; font-size: 12px; }
+    .count { display: block; color: #536c7d; font-size: 12px; }
+    code { overflow-wrap: anywhere; }
+    @media print { body { background: white; padding: 0; } .panel { break-inside: avoid; } }
+  </style>
+</head>
+<body>
+<main>
+  <nav aria-label="Related reports">
+    <a href="benchmarks.html">VaadinBench benchmarks</a> ·
+    <a href="technology-comparison.html">Historical Angular vs Vaadin report</a>
+  </nav>
+  <p class="eyebrow">VaadinBench · PetClinic · UC-002</p>
+  <h1>PetClinic: Vaadin Flow vs Angular vs React</h1>
+  <p class="intro">AI coding agents implemented the <strong>View Veterinarians</strong> use case in three existing PetClinic applications. In the vanilla condition, Vaadin Flow passed 33/40 trials (82.5%), Angular passed 17/40 (42.5%), and React passed 22/40 (55%). These rates are pooled across trials. <a href="#methodology">See the tasks and comparison limits</a>.</p>
+
+  <nav aria-label="Report sections">
+    <a href="#results">Pass rates</a> ·
+    <a href="#time-and-cost">Running time and cost</a> ·
+    <a href="#model-metrics">Model and effort</a> ·
+    <a href="#token-usage">Token usage</a> ·
+    <a href="#passing-metrics">Passing trials</a>
+  </nav>
+
+  <section class="panel" aria-labelledby="results">
+    <h2 id="results">Vanilla pass rates by model</h2>
+    <div class="table-wrap">
+      <table>
+        <caption>A trial passes when the verifier awards the full binary reward of 1.0.</caption>
+        <thead>
+          <tr><th scope="col">Model</th><th scope="col">Vaadin Flow</th><th scope="col">Angular</th><th scope="col">React</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Claude Haiku 5.5</th><td><strong>90%</strong><span class="count">9/10</span></td><td><strong>80%</strong><span class="count">8/10</span></td><td><strong>90%</strong><span class="count">9/10</span></td></tr>
+          <tr><th scope="row">Claude Sonnet 5</th><td><strong>60%</strong><span class="count">3/5</span></td><td><strong>0%</strong><span class="count">0/5</span></td><td><strong>40%</strong><span class="count">2/5</span></td></tr>
+          <tr><th scope="row">Claude Opus 5.5</th><td><strong>100%</strong><span class="count">5/5</span></td><td><strong>80%</strong><span class="count">4/5</span></td><td><strong>100%</strong><span class="count">5/5</span></td></tr>
+          <tr><th scope="row">GPT-6 Luna</th><td><strong>60%</strong><span class="count">6/10</span></td><td><strong>40%</strong><span class="count">4/10</span></td><td><strong>10%</strong><span class="count">1/10</span></td></tr>
+          <tr><th scope="row">GPT-6 Astra</th><td><strong>100%</strong><span class="count">5/5</span></td><td><strong>0%</strong><span class="count">0/5</span></td><td><strong>60%</strong><span class="count">3/5</span></td></tr>
+          <tr><th scope="row">GPT-6.1 Sol</th><td><strong>100%</strong><span class="count">5/5</span></td><td><strong>20%</strong><span class="count">1/5</span></td><td><strong>40%</strong><span class="count">2/5</span></td></tr>
+        </tbody>
+        <tfoot>
+          <tr><th scope="row">Pooled across trials</th><td><strong>82.5%</strong><span class="count">33/40</span></td><td><strong>42.5%</strong><span class="count">17/40</span></td><td><strong>55%</strong><span class="count">22/40</span></td></tr>
+        </tfoot>
+      </table>
+    </div>
+    <p class="note">Haiku and Luna have twice as many trials as each other model. For those two models, Flow and Angular each pool five medium and five xhigh trials per model, while React uses ten medium trials per model. The other models use medium effort across all three stacks.</p>
+    <p class="note">In the historical medium trials alone, Haiku passed 5/5 (100%) on Flow and 4/5 (80%) on Angular. Luna passed 3/5 (60%) on Flow and 2/5 (40%) on Angular. React has no xhigh data.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="time-and-cost">
+    <h2 id="time-and-cost">Running time and cost across all completed trials</h2>
+    <h3>Codex</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Technology / configuration</th><th scope="col">Passed</th><th scope="col">Pass rate</th><th scope="col">Avg. agent</th><th scope="col">Avg. full trial</th><th scope="col">Avg. tokens</th><th scope="col">Avg. cost</th><th scope="col">Total cost</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Vaadin Flow</th><td>16/20</td><td>80%</td><td>2m 39s</td><td>4m 29s</td><td>816.3K</td><td>$0.618</td><td>$12.366</td></tr>
+        <tr><th scope="row">Angular</th><td>5/20</td><td>25%</td><td>3m 10s</td><td>5m 14s</td><td>870.4K</td><td>$0.626</td><td>$12.516</td></tr>
+        <tr><th scope="row">React</th><td>6/20</td><td>30%</td><td>2m 56s</td><td>5m 08s</td><td>710.5K</td><td>$0.561</td><td>$11.228</td></tr>
+      </tbody>
+    </table></div>
+    <h3>Claude Code</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Technology / configuration</th><th scope="col">Passed</th><th scope="col">Pass rate</th><th scope="col">Avg. agent</th><th scope="col">Avg. full trial</th><th scope="col">Avg. tokens</th><th scope="col">Avg. cost</th><th scope="col">Total cost</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Vaadin Flow</th><td>17/20</td><td>85%</td><td>5m 45s</td><td>7m 13s</td><td>3.07M</td><td>$0.737</td><td>$14.746</td></tr>
+        <tr><th scope="row">Angular</th><td>12/20</td><td>60%</td><td>6m 49s</td><td>9m 09s</td><td>3.14M</td><td>$0.832</td><td>$16.632</td></tr>
+        <tr><th scope="row">React</th><td>16/20</td><td>80%</td><td>5m 03s</td><td>8m 16s</td><td>1.84M</td><td>$0.595</td><td>$11.906</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Agent time measures the agent phase. Full trial time also includes setup and verification. Averages include failed trials. Each stack has 20 trials per harness.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="model-metrics">
+    <h2 id="model-metrics">Comparison by model and effort</h2>
+    <h3>Codex</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Model / effort</th><th scope="col">Vaadin Flow</th><th scope="col">Angular</th><th scope="col">React</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">GPT-6 Luna<span class="detail">medium</span></th><td><strong>3/5 (60%)</strong><span class="detail">0m 58s agent · 3m 13s full</span><span class="detail">355.0K tokens · $0.009 / trial</span><span class="detail">Input 351.9K · cached 308.8K</span><span class="detail">Output 3.1K</span></td><td><strong>2/5 (40%)</strong><span class="detail">1m 21s agent · 3m 36s full</span><span class="detail">517.5K tokens · $0.011 / trial</span><span class="detail">Input 512.7K · cached 478.8K</span><span class="detail">Output 4.8K</span></td><td><strong>1/10 (10%)</strong><span class="detail">1m 45s agent · 3m 16s full</span><span class="detail">336.7K tokens · $0.008 / trial</span><span class="detail">Input 332.5K · cached 307.3K</span><span class="detail">Output 4.2K</span></td></tr>
+        <tr><th scope="row">GPT-6 Luna<span class="detail">xhigh</span></th><td><strong>3/5 (60%)</strong><span class="detail">1m 44s agent · 3m 34s full</span><span class="detail">398.1K tokens · $0.013 / trial</span><span class="detail">Input 389.4K · cached 335.7K</span><span class="detail">Output 8.7K</span></td><td><strong>2/5 (40%)</strong><span class="detail">3m 15s agent · 5m 28s full</span><span class="detail">912.8K tokens · $0.025 / trial</span><span class="detail">Input 893.1K · cached 829.2K</span><span class="detail">Output 19.7K</span></td><td>No data</td></tr>
+        <tr><th scope="row">GPT-6.1 Sol<span class="detail">medium</span></th><td><strong>5/5 (100%)</strong><span class="detail">4m 26s agent · 6m 06s full</span><span class="detail">1.20M tokens · $0.306 / trial</span><span class="detail">Input 1.19M · cached 1.13M</span><span class="detail">Output 6.5K</span></td><td><strong>1/5 (20%)</strong><span class="detail">3m 44s agent · 5m 45s full</span><span class="detail">814.1K tokens · $0.275 / trial</span><span class="detail">Input 805.4K · cached 749.0K</span><span class="detail">Output 8.7K</span></td><td><strong>2/5 (40%)</strong><span class="detail">4m 07s agent · 6m 56s full</span><span class="detail">1.14M tokens · $0.308 / trial</span><span class="detail">Input 1.13M · cached 1.07M</span><span class="detail">Output 8.5K</span></td></tr>
+        <tr><th scope="row">GPT-6 Astra<span class="detail">medium</span></th><td><strong>5/5 (100%)</strong><span class="detail">3m 30s agent · 5m 04s full</span><span class="detail">1.31M tokens · $2.145 / trial</span><span class="detail">Input 1.31M · cached 1.24M</span><span class="detail">Output 5.1K</span></td><td><strong>0/5 (0%)<sup><a href="#astra-angular-note" aria-label="Astra Angular failure explanation">*</a></sup></strong><span class="detail">4m 18s agent · 6m 06s full</span><span class="detail">1.24M tokens · $2.193 / trial</span><span class="detail">Input 1.23M · cached 1.16M</span><span class="detail">Output 7.4K</span></td><td><strong>3/5 (60%)</strong><span class="detail">4m 10s agent · 7m 02s full</span><span class="detail">1.03M tokens · $1.922 / trial</span><span class="detail">Input 1.02M · cached 967.1K</span><span class="detail">Output 7.8K</span></td></tr>
+      </tbody>
+    </table></div>
+    <h3>Claude Code</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Model / effort</th><th scope="col">Vaadin Flow</th><th scope="col">Angular</th><th scope="col">React</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Claude Haiku 5.5<span class="detail">medium</span></th><td><strong>5/5 (100%)</strong><span class="detail">3m 51s agent · 5m 05s full</span><span class="detail">2.10M tokens · $0.093 / trial</span><span class="detail">Input 2.07M · cached 1.99M</span><span class="detail">Output 28.3K</span></td><td><strong>4/5 (80%)</strong><span class="detail">4m 55s agent · 7m 16s full</span><span class="detail">2.01M tokens · $0.144 / trial</span><span class="detail">Input 1.96M · cached 1.86M</span><span class="detail">Output 44.8K</span></td><td><strong>9/10 (90%)</strong><span class="detail">4m 24s agent · 7m 55s full</span><span class="detail">1.52M tokens · $0.070 / trial</span><span class="detail">Input 1.48M · cached 1.40M</span><span class="detail">Output 35.1K</span></td></tr>
+        <tr><th scope="row">Claude Haiku 5.5<span class="detail">xhigh</span></th><td><strong>4/5 (80%)</strong><span class="detail">10m 33s agent · 12m 35s full</span><span class="detail">4.54M tokens · $0.439 / trial</span><span class="detail">Input 4.47M · cached 4.31M</span><span class="detail">Output 75.0K</span></td><td><strong>4/5 (80%)</strong><span class="detail">10m 40s agent · 13m 48s full</span><span class="detail">5.43M tokens · $0.556 / trial</span><span class="detail">Input 5.32M · cached 5.14M</span><span class="detail">Output 109.6K</span></td><td>No data</td></tr>
+        <tr><th scope="row">Claude Sonnet 5<span class="detail">medium</span></th><td><strong>3/5 (60%)</strong><span class="detail">5m 43s agent · 7m 03s full</span><span class="detail">4.59M tokens · $1.530 / trial</span><span class="detail">Input 4.56M · cached 4.46M</span><span class="detail">Output 23.7K</span></td><td><strong>0/5 (0%)</strong><span class="detail">7m 41s agent · 9m 27s full</span><span class="detail">4.00M tokens · $1.487 / trial</span><span class="detail">Input 3.97M · cached 3.87M</span><span class="detail">Output 32.5K</span></td><td><strong>2/5 (40%)</strong><span class="detail">6m 59s agent · 9m 47s full</span><span class="detail">3.29M tokens · $1.217 / trial</span><span class="detail">Input 3.27M · cached 3.18M</span><span class="detail">Output 22.6K</span></td></tr>
+        <tr><th scope="row">Claude Opus 5.5<span class="detail">medium</span></th><td><strong>5/5 (100%)</strong><span class="detail">2m 53s agent · 4m 10s full</span><span class="detail">1.05M tokens · $0.887 / trial</span><span class="detail">Input 1.04M · cached 985.1K</span><span class="detail">Output 11.3K</span></td><td><strong>4/5 (80%)</strong><span class="detail">4m 00s agent · 6m 03s full</span><span class="detail">1.10M tokens · $1.140 / trial</span><span class="detail">Input 1.08M · cached 1.01M</span><span class="detail">Output 18.9K</span></td><td><strong>5/5 (100%)</strong><span class="detail">4m 23s agent · 7m 24s full</span><span class="detail">1.05M tokens · $1.025 / trial</span><span class="detail">Input 1.03M · cached 966.9K</span><span class="detail">Output 17.0K</span></td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Each cell averages the completed trials for that model and effort. Haiku and Luna have ten medium React trials and five historical trials per effort. React has no xhigh data.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="token-usage">
+    <h2 id="token-usage">Token usage and estimated cost</h2>
+    <h3>Codex</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Stack</th><th scope="col">Input</th><th scope="col">Cached input</th><th scope="col">Cache creation</th><th scope="col">Output</th><th scope="col">Total cost</th><th scope="col">Cost / trial</th><th scope="col">Cost / pass</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Vaadin Flow</th><td>16.21M</td><td>15.08M</td><td>0.0K</td><td>116.7K</td><td>$12.366</td><td>$0.618</td><td>$0.773</td></tr>
+        <tr><th scope="row">Angular</th><td>17.21M</td><td>16.11M</td><td>0.0K</td><td>202.9K</td><td>$12.516</td><td>$0.626</td><td>$2.503</td></tr>
+        <tr><th scope="row">React</th><td>14.09M</td><td>13.26M</td><td>0.0K</td><td>124.0K</td><td>$11.228</td><td>$0.561</td><td>$1.871</td></tr>
+      </tbody>
+    </table></div>
+    <h3>Claude Code</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Stack</th><th scope="col">Input</th><th scope="col">Cached input</th><th scope="col">Cache creation</th><th scope="col">Output</th><th scope="col">Total cost</th><th scope="col">Cost / trial</th><th scope="col">Cost / pass</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Vaadin Flow</th><td>60.74M</td><td>58.74M</td><td>2.00M</td><td>691.1K</td><td>$14.746</td><td>$0.737</td><td>$0.867</td></tr>
+        <tr><th scope="row">Angular</th><td>61.68M</td><td>59.43M</td><td>2.25M</td><td>1.03M</td><td>$16.632</td><td>$0.832</td><td>$1.386</td></tr>
+        <tr><th scope="row">React</th><td>36.33M</td><td>34.78M</td><td>1.55M</td><td>549.2K</td><td>$11.906</td><td>$0.595</td><td>$0.744</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Totals cover 20 trials per stack and harness. Cached reads and cache creation are included in input. Total tokens elsewhere on this page are input plus output. Cost per pass divides total estimated cost, including failed attempts, by the number of passes. Costs are recorded estimates in USD. Subscription fees, infrastructure and verifier costs are outside these estimates. Harnesses and run dates can differ in pricing and accounting.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="passing-metrics">
+    <h2 id="passing-metrics">Passing trials only</h2>
+    <h3>Codex</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Model / effort</th><th scope="col">Stack</th><th scope="col">Passed</th><th scope="col">Avg. agent</th><th scope="col">Avg. full trial</th><th scope="col">Avg. tokens</th><th scope="col">Avg. cost</th><th scope="col">Total cost</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">GPT-6 Luna<span class="detail">medium</span></th><td>Vaadin Flow</td><td><strong>3/5 (60%)</strong></td><td>0m 59s</td><td>2m 38s</td><td><strong>382.4K</strong><span class="detail">Input 379.2K</span><span class="detail">of which cached 330.2K</span><span class="detail">Output 3.2K</span></td><td>$0.010</td><td>$0.029</td></tr>
+        <tr><th scope="row">GPT-6 Luna<span class="detail">medium</span></th><td>Angular</td><td><strong>2/5 (40%)</strong></td><td>0m 58s</td><td>3m 24s</td><td><strong>323.9K</strong><span class="detail">Input 319.4K</span><span class="detail">of which cached 293.3K</span><span class="detail">Output 4.5K</span></td><td>$0.008</td><td>$0.016</td></tr>
+        <tr><th scope="row">GPT-6 Luna<span class="detail">medium</span></th><td>React</td><td>1/10 (10%)</td><td>1m 14s</td><td>3m 19s</td><td>219.3K<span class="detail">Input 216.4K · cached 198.7K</span><span class="detail">Output 2.9K</span></td><td>$0.005</td><td>$0.005</td></tr>
+        <tr><th scope="row">GPT-6 Luna<span class="detail">xhigh</span></th><td>Vaadin Flow</td><td><strong>3/5 (60%)</strong></td><td>1m 47s</td><td>3m 25s</td><td><strong>451.9K</strong><span class="detail">Input 442.8K</span><span class="detail">of which cached 400.0K</span><span class="detail">Output 9.1K</span></td><td>$0.013</td><td>$0.038</td></tr>
+        <tr><th scope="row">GPT-6 Luna<span class="detail">xhigh</span></th><td>Angular</td><td><strong>2/5 (40%)</strong></td><td>3m 31s</td><td>6m 14s</td><td><strong>860.7K</strong><span class="detail">Input 841.1K</span><span class="detail">of which cached 772.0K</span><span class="detail">Output 19.6K</span></td><td>$0.024</td><td>$0.049</td></tr>
+        <tr><th scope="row">GPT-6 Luna<span class="detail">xhigh</span></th><td>React</td><td>No data</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><th scope="row">GPT-6.1 Sol<span class="detail">medium</span></th><td>Vaadin Flow</td><td><strong>5/5 (100%)</strong></td><td>4m 26s</td><td>6m 06s</td><td><strong>1.20M</strong><span class="detail">Input 1.19M</span><span class="detail">of which cached 1.13M</span><span class="detail">Output 6.5K</span></td><td>$0.306</td><td>$1.531</td></tr>
+        <tr><th scope="row">GPT-6.1 Sol<span class="detail">medium</span></th><td>Angular</td><td><strong>1/5 (20%)</strong></td><td>4m 11s</td><td>7m 08s</td><td><strong>955.4K</strong><span class="detail">Input 945.5K</span><span class="detail">of which cached 887.3K</span><span class="detail">Output 9.9K</span></td><td>$0.305</td><td>$0.305</td></tr>
+        <tr><th scope="row">GPT-6.1 Sol<span class="detail">medium</span></th><td>React</td><td>2/5 (40%)</td><td>4m 21s</td><td>7m 44s</td><td>1.29M<span class="detail">Input 1.28M · cached 1.22M</span><span class="detail">Output 9.3K</span></td><td>$0.325</td><td>$0.649</td></tr>
+        <tr><th scope="row">GPT-6 Astra<span class="detail">medium</span></th><td>Vaadin Flow</td><td><strong>5/5 (100%)</strong></td><td>3m 30s</td><td>5m 04s</td><td><strong>1.31M</strong><span class="detail">Input 1.31M</span><span class="detail">of which cached 1.24M</span><span class="detail">Output 5.1K</span></td><td>$2.145</td><td>$10.726</td></tr>
+        <tr><th scope="row">GPT-6 Astra<span class="detail">medium</span></th><td>Angular</td><td><strong>0/5 (0%)<sup><a href="#astra-angular-note" aria-label="Astra Angular failure explanation">*</a></sup></strong></td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><th scope="row">GPT-6 Astra<span class="detail">medium</span></th><td>React</td><td>3/5 (60%)</td><td>3m 57s</td><td>7m 16s</td><td>904.5K<span class="detail">Input 897.2K · cached 845.8K</span><span class="detail">Output 7.3K</span></td><td>$1.724</td><td>$5.173</td></tr>
+      </tbody>
+    </table></div>
+    <h3>Claude Code</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Model / effort</th><th scope="col">Stack</th><th scope="col">Passed</th><th scope="col">Avg. agent</th><th scope="col">Avg. full trial</th><th scope="col">Avg. tokens</th><th scope="col">Avg. cost</th><th scope="col">Total cost</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Claude Haiku 5.5<span class="detail">medium</span></th><td>Vaadin Flow</td><td><strong>5/5 (100%)</strong></td><td>3m 51s</td><td>5m 05s</td><td><strong>2.10M</strong><span class="detail">Input 2.07M</span><span class="detail">of which cached 1.99M</span><span class="detail">Output 28.3K</span></td><td>$0.093</td><td>$0.464</td></tr>
+        <tr><th scope="row">Claude Haiku 5.5<span class="detail">medium</span></th><td>Angular</td><td><strong>4/5 (80%)</strong></td><td>4m 52s</td><td>7m 31s</td><td><strong>2.04M</strong><span class="detail">Input 2.00M</span><span class="detail">of which cached 1.90M</span><span class="detail">Output 44.4K</span></td><td>$0.146</td><td>$0.584</td></tr>
+        <tr><th scope="row">Claude Haiku 5.5<span class="detail">medium</span></th><td>React</td><td>9/10 (90%)</td><td>4m 26s</td><td>8m 09s</td><td>1.56M<span class="detail">Input 1.52M · cached 1.44M</span><span class="detail">Output 35.0K</span></td><td>$0.069</td><td>$0.624</td></tr>
+        <tr><th scope="row">Claude Haiku 5.5<span class="detail">xhigh</span></th><td>Vaadin Flow</td><td><strong>4/5 (80%)</strong></td><td>11m 07s</td><td>12m 28s</td><td><strong>4.60M</strong><span class="detail">Input 4.53M</span><span class="detail">of which cached 4.37M</span><span class="detail">Output 77.0K</span></td><td>$0.457</td><td>$1.826</td></tr>
+        <tr><th scope="row">Claude Haiku 5.5<span class="detail">xhigh</span></th><td>Angular</td><td><strong>4/5 (80%)</strong></td><td>10m 15s</td><td>13m 47s</td><td><strong>5.07M</strong><span class="detail">Input 4.97M</span><span class="detail">of which cached 4.79M</span><span class="detail">Output 103.6K</span></td><td>$0.512</td><td>$2.049</td></tr>
+        <tr><th scope="row">Claude Haiku 5.5<span class="detail">xhigh</span></th><td>React</td><td>No data</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><th scope="row">Claude Sonnet 5<span class="detail">medium</span></th><td>Vaadin Flow</td><td><strong>3/5 (60%)</strong></td><td>5m 38s</td><td>6m 58s</td><td><strong>4.33M</strong><span class="detail">Input 4.30M</span><span class="detail">of which cached 4.20M</span><span class="detail">Output 24.6K</span></td><td>$1.502</td><td>$4.505</td></tr>
+        <tr><th scope="row">Claude Sonnet 5<span class="detail">medium</span></th><td>Angular</td><td><strong>0/5 (0%)</strong></td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><th scope="row">Claude Sonnet 5<span class="detail">medium</span></th><td>React</td><td>2/5 (40%)</td><td>7m 33s</td><td>11m 07s</td><td>3.53M<span class="detail">Input 3.50M · cached 3.41M</span><span class="detail">Output 23.1K</span></td><td>$1.301</td><td>$2.602</td></tr>
+        <tr><th scope="row">Claude Opus 5.5<span class="detail">medium</span></th><td>Vaadin Flow</td><td><strong>5/5 (100%)</strong></td><td>2m 53s</td><td>4m 10s</td><td><strong>1.05M</strong><span class="detail">Input 1.04M</span><span class="detail">of which cached 985.1K</span><span class="detail">Output 11.3K</span></td><td>$0.887</td><td>$4.435</td></tr>
+        <tr><th scope="row">Claude Opus 5.5<span class="detail">medium</span></th><td>Angular</td><td><strong>4/5 (80%)</strong></td><td>4m 02s</td><td>6m 12s</td><td><strong>1.13M</strong><span class="detail">Input 1.11M</span><span class="detail">of which cached 1.04M</span><span class="detail">Output 19.1K</span></td><td>$1.155</td><td>$4.621</td></tr>
+        <tr><th scope="row">Claude Opus 5.5<span class="detail">medium</span></th><td>React</td><td>5/5 (100%)</td><td>4m 23s</td><td>7m 24s</td><td>1.05M<span class="detail">Input 1.03M · cached 966.9K</span><span class="detail">Output 17.0K</span></td><td>$1.025</td><td>$5.125</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Timing, tokens and cost use only trials awarded 1.0. Pass counts show the size of each subset. A dash indicates missing statistics for a group without passing trials or recorded attempts.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="methodology">
+    <h2 id="methodology">What was benchmarked</h2>
+    <p>UC-002 asks for a veterinarians list that shows first name, last name and specialties. The verifier also checks navigation, the empty state and lazy loading.</p>
+    <ul>
+      <li><a href="https://github.com/vaadin/vaadinbench/tree/main/tasks/flow-petclinic-vets-simple"><code>flow-petclinic-vets-simple</code></a> uses Vaadin Flow, Spring Boot and jOOQ.</li>
+      <li><a href="https://github.com/vaadin/vaadinbench/tree/main/tasks/angular-petclinic-vets-simple"><code>angular-petclinic-vets-simple</code></a> uses Angular with Quarkus and JPA.</li>
+      <li><a href="https://github.com/vaadin/vaadinbench/tree/main/tasks/react-petclinic-vets-simple"><code>react-petclinic-vets-simple</code></a> uses React with Quarkus and JPA.</li>
+    </ul>
+    <p>The historical vanilla trials ran October 20–21, 2026 (UTC). The historical report supplies the scores and effort settings. The available records for those exact trials do not identify their agent CLI versions.</p>
+    <p>The React trials ran December 23, 2026 (UTC), using Claude Code 2.1.345 and Codex 0.177.1, as recorded in their trajectories. All 40 used vanilla, medium effort and subscription authentication. The scored trials recorded zero infrastructure errors. Earlier smoke tests, the reference solution and the untouched starter are excluded. The task was merged in <a href="https://github.com/vaadin/vaadinbench/pull/95">VaadinBench PR #95</a>, and the benchmark used <a href="https://github.com/vaadin/vaadinbench/commit/6b644da">image pin commit <code>6b644da</code></a>.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="limits">
+    <h2 id="limits">Comparability and limits</h2>
+    <p>React and Angular share the one-link instruction, browser verifier, Quarkus/JPA backend and a 60-minute agent budget. Flow uses Spring Boot/jOOQ and combines server-side component tests with browser tests. The supplied comparison notes cite a 45-minute Flow budget, while the historical report and task definition record a 60-minute limit. A 45-minute override could not be verified. These results compare full task stacks under their respective verifiers.</p>
+    <p class="callout"><strong>Vet row order.</strong> The verifier requires sorting by last name, then first name. The linked use case specifies alphabetical specialty ordering and leaves vet row order unspecified. The original prompt and verifier were retained for historical comparability. Row order was the most frequent React failure, appearing in 15 of 40 trials.</p>
+    <p>The runs use small samples and took place on different dates, with different effort mixes for Haiku and Luna. The rates describe these trials and do not establish which technology generally performs best.</p>
+  </section>
+  <p class="note">Sources: <a href="technology-comparison.html">historical Flow and Angular report</a>; VaadinBench <code>jobs/react-petclinic-comparison/README.md</code> and adjacent Harbor trial results and verifier XML.</p>
+</main>
+</body>
+</html>
